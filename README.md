@@ -1,196 +1,83 @@
-<h1 align="center" style="position: relative;">
-  <br>
-    <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
-  <br>
-  Shopify Skeleton Theme
-</h1>
+# Trailhead Gear
 
-A minimal Shopify theme built on block-first composition. Templates compose each
-page directly from blocks, snippets, and inline markup — no sections, no JSON
-templates. It's designed to stay lean and to be edited by coding agents as
-readily as by people.
+A Shopify theme for the Trailhead Gear storefront, built on the
+[Skeleton Theme](https://github.com/Shopify/skeleton-theme). Pages are composed
+directly in Liquid from blocks, snippets, and inline markup. There are no
+sections and no JSON templates.
 
-<p align="center">
-  <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
-</p>
+## Prerequisites
 
-## Getting started
+- [Git](https://git-scm.com/)
+- [Node.js](https://nodejs.org/) (LTS), required by Shopify CLI
+- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli)
+  (`npm install -g @shopify/cli`)
+- Access to the Shopify store you want to preview against (a development store
+  or the live store, as a staff or collaborator account)
 
-### Prerequisites
+## Run the theme locally
 
-Before starting, ensure you have the latest Shopify CLI installed:
+1. Clone the repository and move into it:
 
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
+   ```bash
+   git clone https://github.com/ArchipeSesanga/trailhead-gear.git
+   cd trailhead-gear
+   ```
 
-If you use VS Code:
+2. Start the local development server, replacing the store domain with yours:
 
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
+   ```bash
+   shopify theme dev --store your-store.myshopify.com
+   ```
 
-### Clone
+   The first run opens a browser window so you can log in to Shopify. After
+   that, the CLI uploads a temporary development theme and prints a local
+   preview URL (usually `http://127.0.0.1:9292`). Edits to files in this
+   repository reload the preview automatically.
 
-Clone this repository using Git or Shopify CLI:
+3. Stop the server with `Ctrl+C`. The temporary development theme is removed
+   from the store when the session ends.
 
-```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
-```
+### If the storefront asks for a password
 
-### Preview
+If the store has password protection turned on, the preview shows a password
+page. Get the password from the store owner or from the Shopify admin under
+**Online Store → Preferences → Restrict access**. It is intentionally not
+stored in this repository, so never commit it to any file here.
 
-Preview this theme using Shopify CLI:
+## Useful commands
 
-```bash
-shopify theme dev
-```
+| Command | What it does |
+| --- | --- |
+| `shopify theme dev --store <store>` | Live preview with hot reload |
+| `shopify theme check` | Lint the theme (Theme Check) |
+| `shopify theme push --unpublished` | Upload this code as a new unpublished theme |
+| `shopify theme pull` | Download theme changes made in the theme editor |
+| `shopify theme list` | List the themes on the store |
 
-## Theme architecture
-
-```bash
-.
-├── assets          # CSS, JavaScript, and other static assets
-├── blocks          # Reusable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level page wrappers
-├── locales         # Translation files for theme internationalization
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Liquid composition roots, one per page type
-```
-
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
-
-## Block-first composition
-
-Every page is composed from blocks. The composition flows in one direction:
+## Project layout
 
 ```
-templates/*.liquid → {% block 'container' %} → blocks / snippets / inline markup
+assets/      CSS, JavaScript, and other static files
+blocks/      Reusable UI blocks (container, header, footer, ...)
+config/      Global theme settings
+layout/      Document shells (theme.liquid, password.liquid)
+locales/     Translation files
+snippets/    Internal Liquid utilities
+templates/   One Liquid file per page type, each composing blocks
 ```
 
-### Templates
+## Notes for contributors
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types)
-control what's rendered on each type of page. In this theme they are Liquid
-files (`templates/*.liquid`), not JSON. Each template is a composition root:
-it wraps its page content in one or more `container` blocks — one per vertical
-slice — and composes blocks, snippets, and inline markup inside them. The layout
-renders `content_for_layout` in a plain `<main>` and reserves the `container`
-block for the header and footer only.
-
-For example, `templates/index.liquid` wraps the `hello-world` block in a
-container:
-
-```liquid
-{% block 'container' %}
-  {% block 'hello-world' %}
-    {% block 'liquid-tips', tips: ['hello_world.liquid_tips_1', 'hello_world.liquid_tips_2', 'hello_world.liquid_tips_3'] %}{% endblock %}
-  {% endblock %}
-{% endblock %}
-```
-
-### Blocks
-
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) are
-the theme's building units. Each block is a single file in `blocks/`, opens with
-a `{% doc %}` header describing its parameters, and ends with a `{% schema %}`
-(no `presets`). A block renders caller-supplied content through
-`{{ content }}` and keeps `{{ block.shopify_attributes }}` on its root
-element for theme-editor support. Self-contained blocks can omit the content
-outlet and accept an empty body.
-
-Executable `{% block %}` calls belong only in `layout/` and `templates/`.
-Nested calls stay in the caller-owned body, rather than in block or snippet
-implementations. The body renders in the caller's scope before the block
-implementation; it cannot read that block's settings or local assignments.
-
-Pass all parameters as plain named arguments:
-
-```liquid
-{% block 'container', alignment: 'center', tag: 'div' %}
-  {{ page.content }}
-{% endblock %}
-```
-
-Every argument is a plain variable inside the block. Since the container
-schema declares `alignment`, that argument also sets
-`block.settings.alignment`: both reads return `center`. The `tag` argument
-has no matching schema setting, so it is only the variable `tag`. `class`
-is likewise an ordinary parameter with no special platform behavior.
-
-LiquidDoc documents parameters; it does not declare, validate, or bind them.
-Use schema settings for merchant-editable controls, and document whether body
-content is required (`@param {string} content`) or optional
-(`@param {string} [content]`). Prefer body content for display-only text and
-markup; use parameters for data or choices that affect how a block renders.
-Inline literal arrays, such as the `tips` list above, are supported by the
-block tag; render and partial tags do not accept inline literal arrays.
-
-The `container` block owns a page region's outer layout element. Each template
-wraps its content in one or more `container` blocks, and `layout/theme.liquid`
-wraps the `header` and `footer` blocks in their own containers while rendering
-`content_for_layout` in a plain `<main>`. `blocks/hello-world.liquid` is the
-theme's starter demo block.
-
-## Non-negotiables
-
-This theme deliberately excludes the section-based model. When editing it:
-
-- No `sections/` directory, and no `{% section %}` / `{% sections %}` tags.
-- No JSON templates and no schema `presets`.
-- No Liquid-embedded assets: keep all CSS and JavaScript in `assets/` rather
-  `{% stylesheet %}` / `{% javascript %}` blocks.
-- Compose pages from blocks and inline markup, not single-use page sections.
-- Invoke blocks only in layouts and templates; render caller bodies with
-  `{{ content }}` inside block implementations.
-
-[`AGENTS.md`](./AGENTS.md) is the source of truth for the theme's dialect and the
-full set of rules coding agents follow.
-
-## CSS and JavaScript
-
-All theme CSS and JavaScript live in [`assets/`](./assets/), rather than being
-embedded in Liquid. This keeps blocks focused on markup without requiring
-assets to live in a single file.
-
-## Partial updates
-
-Partials mark named regions of server-rendered HTML that JavaScript can update
-without a full page reload. Wrap only the content that changes. In this theme,
-`blocks/liquid-tips.liquid` wraps the tip sentence in
-`{% partial 'liquid-tip' %}...{% endpartial %}`, and
-`assets/liquid-tips.js` updates it with:
-
-```js
-import { partials } from '@shopify/partial-rendering';
-
-await partials.refresh('liquid-tip');
-```
-
-The Liquid region name and JavaScript target must match. `refresh()` fetches
-and applies updates from the current page URL. Use `fetch()` followed by
-`apply()` for control over the request or when the update appears, and fetch
-related regions together. Build URLs from the current page URL or Liquid
-`routes.*` so requests preserve locale and market routing.
-
-`apply()` preserves focus, text selection, form values, and scroll position.
-If the server corrects a form value, such as a cart quantity, explicitly update
-the control after applying the partial; the returned markup alone does not
-replace its preserved value. Cancel stale requests, provide loading feedback
-and accessible announcements, and restore transient state such as open
-disclosures. Read URL state from `window.location.search` for shared links
-and browser navigation.
-
-The partial tag currently requires `shop.features.agentic_editor_enabled?`
-and StorefrontRenderer; otherwise the storefront raises
-`Unknown tag 'partial'`.
-
-## Contributing
-
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
-
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+- Keep to this theme's conventions: no `sections/` folder, no JSON templates,
+  and no `{% stylesheet %}` or `{% javascript %}` tags. Put CSS and JavaScript
+  in `assets/`. [`AGENTS.md`](./AGENTS.md) lists the full rules.
+- Every user-facing string goes through a translation key (`{{ 'key' | t }}`).
+- `shopify theme check` must pass with no errors before you open a pull
+  request.
+- The `{% partial %}` tag only renders on stores where the agentic editor
+  feature is enabled. On other stores it raises `Unknown tag 'partial'`. This
+  affects the `liquid-tips` demo block.
 
 ## License
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+Released under the [MIT License](./LICENSE.md).
