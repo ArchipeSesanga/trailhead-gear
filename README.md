@@ -23,10 +23,10 @@ sections and no JSON templates.
    cd trailhead-gear
    ```
 
-2. Start the local development server, replacing the store domain with yours:
+2. Start the local development server, using the store domain:
 
    ```bash
-   shopify theme dev --store your-store.myshopify.com
+   shopify theme dev --store trailhead-gear-oxjv2qv3.myshopify.com
    ```
 
    The first run opens a browser window so you can log in to Shopify. After
