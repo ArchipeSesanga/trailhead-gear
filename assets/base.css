@@ -111,7 +111,44 @@
 /** Collection page */
 .collection-products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+@media (min-width: 750px) {
+  .collection-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 990px) {
+  .collection-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/** Product card */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.product-card__media {
+  display: block;
+}
+.product-card__media img,
+.product-card__placeholder {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.product-card--sold-out .product-card__media {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+.product-card__title {
+  overflow-wrap: anywhere;
+}
+.product-card__price s {
+  opacity: 0.6;
 }
 
 /** Collections list page */
