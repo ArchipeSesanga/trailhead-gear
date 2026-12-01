@@ -4,6 +4,7 @@
   layout element and renders the composed body via {{ content }}.
 
   @param {string} [tag] - HTML element for the wrapper. Default: 'section'.
+  @param {string} [color_scheme] - Colour scheme id, e.g. 'night-camp'. Adds the matching .color-<id> class.
 
   @example Default section wrapper
   {% block 'container' %}
@@ -19,7 +20,7 @@
 
 {%- assign tag = tag | default: 'section' -%}
 
-<{{ tag }} class="block-container" style="--text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
+<{{ tag }} class="block-container color-{{ block.settings.color_scheme }}" style="--text-align: {{ block.settings.alignment }};" {{ block.shopify_attributes }}>
   {{ content }}
 </{{ tag }}>
 
@@ -46,6 +47,12 @@
         }
       ],
       "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "night-camp"
     }
   ]
 }

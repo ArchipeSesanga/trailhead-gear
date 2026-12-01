@@ -36,6 +36,7 @@
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "color_scheme": "Color scheme",
     "foreground": "Foreground",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
