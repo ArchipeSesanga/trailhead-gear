@@ -79,5 +79,32 @@
         "default": 4
       }
     ]
-  }
+  },
+  {
+  "name": "t:settings_schema.colors.name",
+  "settings": [
+    {
+      "type": "color_scheme_group",
+      "id": "color_schemes",
+      "definition": [
+        { "type": "color", "id": "background", "label": "t:settings.background", "default": "#F6F3EC" },
+        { "type": "color", "id": "text", "label": "t:settings.text", "default": "#1F2A24" },
+        { "type": "color", "id": "button", "label": "t:settings.button", "default": "#2F5D3A" },
+        { "type": "color", "id": "button_label", "label": "t:settings.button_label", "default": "#FFFFFF" }
+      ],
+      "role": {
+        "background": "background",
+        "text": "text",
+        "primary_button": "button",
+        "on_primary_button": "button_label",
+        "primary_button_border": "button",
+        "secondary_button": "background",
+        "on_secondary_button": "text",
+        "secondary_button_border": "text",
+        "icons": "text",
+        "links": "text"
+      }
+    }
+  ]
+}
 ]

@@ -1,0 +1,21 @@
+{% doc %}
+  Outputs one CSS class per colour scheme, e.g. .color-night-camp.
+  Sections only add the class; colours are never typed into a section.
+
+  @example
+  {% render 'color-schemes' %}
+{% enddoc %}
+
+{% style %}
+  {% for scheme in settings.color_schemes %}
+    {% if forloop.first %}:root,{% endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-text: {{ scheme.settings.text }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-label: {{ scheme.settings.button_label }};
+      background-color: var(--color-background);
+      color: var(--color-text);
+    }
+  {% endfor %}
+{% endstyle %}

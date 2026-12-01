@@ -1,12 +1,22 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "current": {}
+  "current": {
+    "color_schemes": {
+      "trail-light": {
+        "settings": {
+          "background": "#F6F3EC",
+          "text": "#1F2A24",
+          "button": "#2F5D3A",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "night-camp": {
+        "settings": {
+          "background": "#14201A",
+          "text": "#EDE8DC",
+          "button": "#E3A33B",
+          "button_label": "#14201A"
+        }
+      }
+    }
+  }
 }
