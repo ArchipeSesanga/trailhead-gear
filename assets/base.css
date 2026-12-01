@@ -145,6 +145,7 @@
 
 /** Header */
 header {
+  color: #fff;
   height: 5rem;
   display: flex;
   align-items: center;
@@ -153,7 +154,7 @@ header {
 header a {
   position: relative;
   text-decoration: none;
-  color: var(--color-foreground);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
