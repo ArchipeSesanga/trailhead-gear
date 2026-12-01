@@ -67,5 +67,24 @@
       "large": "Large",
       "small": "Small"
     }
-  }
+  },
+  "trail_ready": {
+    "name": "Trail-ready",
+    "headers": { "colours": "Colours", "layout": "Layout" },
+    "settings": {
+      "color_scheme": "Colour scheme",
+      "layout": "Layout",
+      "reverse_split": "Reverse on desktop",
+      "padding": "Spacing above and below"
+    },
+    "options": { "stacked": "Stacked", "split": "Side by side" },
+    "info": { "layout": "Side by side puts the first two children next to each other on wider screens." }
+  },
+"group": {
+  "name": "Group",
+  "settings": { "direction": "Direction", "alignment": "Alignment", "gap": "Space between blocks" },
+  "options": { "row": "Row", "column": "Column", "start": "Left", "center": "Centre" },
+  "info": { "direction": "Row places children side by side on wider screens and stacks them on phones." }
+}
+
 }

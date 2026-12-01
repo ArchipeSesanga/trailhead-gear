@@ -212,3 +212,47 @@ footer .footer__payment {
 .template-gift-card main img {
   display: unset;
 }
+
+/** Trail-ready */
+.trail-ready {
+  padding-block: var(--trail-padding);
+  padding-inline: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 750px) {
+  .trail-ready--split {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .trail-ready--reverse > :first-child {
+    order: 2;
+  }
+}
+
+/** Group */
+.group {
+  display: flex;
+  gap: var(--group-gap);
+}
+.group--column,
+.group--row {
+  flex-direction: column;
+}
+@media (min-width: 750px) {
+  .group--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .group--row > * {
+    flex: 1 1 0;
+  }
+}
+.group--align-start {
+  align-items: flex-start;
+  text-align: start;
+}
+.group--align-center {
+  align-items: center;
+  text-align: center;
+}

@@ -1,0 +1,64 @@
+{% doc %}
+  A group that holds other content, laid out as a row or a column.
+  A row of stats is a group (row) of groups (column), each holding a stat.
+
+  @param {string} [direction] - 'row' or 'column'.
+  @param {string} [alignment] - 'start' or 'center' (column only).
+  @param {number} [gap] - Space between children in px.
+  @param {string} [content] - Children rendered inside the group.
+
+  @example
+  {% block 'group', direction: 'row' %}
+    <p>One</p>
+    <p>Two</p>
+  {% endblock %}
+{% enddoc %}
+
+<div
+  class="group group--{{ block.settings.direction }} group--align-{{ block.settings.alignment }}"
+  style="--group-gap: {{ block.settings.gap }}px;"
+  {{ block.shopify_attributes }}
+>
+  {{ content }}
+</div>
+
+
+{% schema %}
+{
+  "name": "t:group.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:group.settings.direction",
+      "options": [
+        { "value": "row", "label": "t:group.options.row" },
+        { "value": "column", "label": "t:group.options.column" }
+      ],
+      "default": "column",
+      "info": "t:group.info.direction"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:group.settings.alignment",
+      "options": [
+        { "value": "start", "label": "t:group.options.start" },
+        { "value": "center", "label": "t:group.options.center" }
+      ],
+      "default": "start",
+      "visible_if": "{{ block.settings.direction == 'column' }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:group.settings.gap",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ]
+}
+{% endschema %}

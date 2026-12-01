@@ -1,0 +1,68 @@
+{% doc %}
+  Trail-ready: a colour-scheme panel for Trailhead Gear's home page.
+  Caller body content (a heading, for example) renders first, followed by
+  the panel's content. Colours come only from the chosen colour scheme.
+
+  @param {string} [color_scheme] - Colour scheme id, e.g. 'night-camp'.
+  @param {string} [layout] - 'stacked' or 'split'.
+  @param {boolean} [reverse_split] - Reverse the split layout on desktop.
+  @param {number} [padding] - Vertical padding in px.
+  @param {string} [content] - Body content rendered inside the panel.
+
+  @example
+  {% block 'trail-ready', color_scheme: 'night-camp' %}
+    <h2>{{ 'trail_ready.heading' | t }}</h2>
+  {% endblock %}
+{% enddoc %}
+
+<div
+  class="trail-ready color-{{ block.settings.color_scheme }} trail-ready--{{ block.settings.layout }}{% if block.settings.layout == 'split' and block.settings.reverse_split %} trail-ready--reverse{% endif %}"
+  style="--trail-padding: {{ block.settings.padding }}px;"
+  {{ block.shopify_attributes }}
+>
+  {{ content }}
+</div>
+
+{% schema %}
+{
+  "name": "t:trail_ready.name",
+  "settings": [
+    { "type": "header", "content": "t:trail_ready.headers.colours" },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:trail_ready.settings.color_scheme",
+      "default": "night-camp"
+    },
+    { "type": "header", "content": "t:trail_ready.headers.layout" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:trail_ready.settings.layout",
+      "options": [
+        { "value": "stacked", "label": "t:trail_ready.options.stacked" },
+        { "value": "split", "label": "t:trail_ready.options.split" }
+      ],
+      "default": "stacked",
+      "info": "t:trail_ready.info.layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse_split",
+      "label": "t:trail_ready.settings.reverse_split",
+      "default": false,
+      "visible_if": "{{ block.settings.layout == 'split' }}"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "t:trail_ready.settings.padding",
+      "min": 0,
+      "max": 120,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ]
+}
+{% endschema %}

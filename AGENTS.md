@@ -144,12 +144,12 @@ Skeleton keeps `.theme-check.yml` as a pristine
 errors in the Liquid instead of adding configuration exceptions.
 
 Current blocks: `container`, `hello-world`, `header`, `footer`,
-`liquid-tips`.
+`liquid-tips`, `group`, `trail-ready`.
 
 ## Theme map
 
 ```
-blocks/               container, hello-world, header, footer, liquid-tips
+blocks/               container, hello-world, header, footer, liquid-tips, group, trail-ready
 templates/            *.liquid page structure (no JSON templates)
 layout/               theme.liquid document shell: header/footer container blocks + <main>
 snippets/             internal utilities (css-variables, image, meta-tags)
