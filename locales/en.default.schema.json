@@ -68,6 +68,9 @@
       "small": "Small"
     }
   },
+  "collection_card": {
+    "name": "Collection card"
+  },
   "trail_ready": {
     "name": "Trail-ready",
     "headers": { "colours": "Colours", "layout": "Layout" },

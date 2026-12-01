@@ -1,0 +1,46 @@
+{% doc %}
+  Renders a highlight card for one of the store's collections: image,
+  title, short description and a link to the collection page. Renders
+  nothing when the handle doesn't match a collection.
+
+  @param {string} handle - Handle of the collection, e.g. 'footwear'.
+  @param {string} [content] - Optional extra content rendered under the description.
+
+  @example
+  {% block 'collection-card', handle: 'footwear' %}{% endblock %}
+{% enddoc %}
+
+{%- assign collection = collections[handle] -%}
+
+{%- if collection != blank -%}
+  <div class="highlight collection-highlight" {{ block.shopify_attributes }}>
+    {%- if collection.featured_image -%}
+      {% render 'image',
+        class: 'collection-highlight__image',
+        image: collection.featured_image,
+        width: 600,
+        height: 400,
+        crop: 'center'
+      %}
+    {%- endif -%}
+
+    <h3>{{ collection.title }}</h3>
+
+    {%- if collection.description != blank -%}
+      <p class="highlight-description">{{ collection.description | strip_html | truncatewords: 20 }}</p>
+    {%- endif -%}
+
+    {{ content }}
+
+    <p>
+      <a href="{{ collection.url }}">{{ 'collection_card.shop' | t: title: collection.title }}</a>
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:collection_card.name",
+  "settings": []
+}
+{% endschema %}

@@ -3,6 +3,7 @@
   display: grid;
   grid-template-columns: var(--content-grid);
   background-color: #f6f6f7;
+  color: #000;
   padding: 72px 0;
 }
 
@@ -255,4 +256,11 @@ footer .footer__payment {
 .group--align-center {
   align-items: center;
   text-align: center;
+}
+
+/** Collection highlight card */
+.collection-highlight__image img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
