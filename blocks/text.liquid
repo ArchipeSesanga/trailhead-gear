@@ -1,0 +1,32 @@
+{% doc %}
+  Renders merchant-written rich text. With no text, shoppers see nothing
+  and the theme editor shows a placeholder.
+
+  @param {string} [content] - Must be empty. This block is self-contained.
+
+  @example
+  {% block 'text' %}{% endblock %}
+{% enddoc %}
+
+{%- if block.settings.text != blank -%}
+  <div class="text-block rte" {{ block.shopify_attributes }}>
+    {{ block.settings.text }}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="block-placeholder" {{ block.shopify_attributes }}>
+    {{ 'blocks.empty.text' | t }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:text.name",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:text.settings.text"
+    }
+  ]
+}
+{% endschema %}

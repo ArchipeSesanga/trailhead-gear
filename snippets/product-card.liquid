@@ -1,0 +1,63 @@
+{% doc %}
+  Renders a product card: image, badges, title and price.
+  Badges: "Sold out" when unavailable, "Sale" when a compare-at price is
+  higher than the price, and "New" for products published in the last 30 days.
+
+  @param {product} product - The product to render
+  @param {string} [class] - Optional class added to the card
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+
+  assign is_new = false
+  assign now_seconds = 'now' | date: '%s' | plus: 0
+  assign published_seconds = product.published_at | date: '%s' | plus: 0
+  assign age_days = now_seconds | minus: published_seconds | divided_by: 86400
+  if age_days < 30
+    assign is_new = true
+  endif
+-%}
+
+<article class="product-card {{ class }}">
+  <div class="product-card__media">
+    {%- if product.featured_image -%}
+      {% render 'image',
+        class: 'product-card__image',
+        image: product.featured_image,
+        url: product.url,
+        width: 600,
+        height: 600,
+        crop: 'center'
+      %}
+    {%- endif -%}
+
+    <ul class="product-card__badges" role="list">
+      {%- unless product.available -%}
+        <li class="product-card__badge">{{ 'product_card.badges.sold_out' | t }}</li>
+      {%- endunless -%}
+      {%- if on_sale and product.available -%}
+        <li class="product-card__badge">{{ 'product_card.badges.sale' | t }}</li>
+      {%- endif -%}
+      {%- if is_new and product.available -%}
+        <li class="product-card__badge">{{ 'product_card.badges.new' | t }}</li>
+      {%- endif -%}
+    </ul>
+  </div>
+
+  <div class="product-card__content">
+    <p class="product-card__title">{{ product.title | escape | link_to: product.url }}</p>
+    <p class="product-card__price">
+      {%- if on_sale -%}
+        <s>{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+      {{ product.price | money }}
+    </p>
+  </div>
+</article>

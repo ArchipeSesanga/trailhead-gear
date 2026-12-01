@@ -1,0 +1,33 @@
+{% doc %}
+  Renders a merchant-picked product as a product card with its badges.
+  With no product, shoppers see nothing and the theme editor shows a
+  placeholder.
+
+  @param {string} [content] - Must be empty. This block is self-contained.
+
+  @example
+  {% block 'gear-pick' %}{% endblock %}
+{% enddoc %}
+
+{%- if block.settings.product != blank -%}
+  <div class="gear-pick" {{ block.shopify_attributes }}>
+    {% render 'product-card', product: block.settings.product %}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="block-placeholder" {{ block.shopify_attributes }}>
+    {{ 'blocks.empty.gear_pick' | t }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:gear_pick.name",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:gear_pick.settings.product"
+    }
+  ]
+}
+{% endschema %}

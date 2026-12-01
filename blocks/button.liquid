@@ -1,0 +1,38 @@
+{% doc %}
+  Renders a link styled as a button using the colour scheme's button
+  colours. With no label or no link, shoppers see nothing, never a dead
+  button, and the theme editor shows a placeholder.
+
+  @param {string} [content] - Must be empty. This block is self-contained.
+
+  @example
+  {% block 'button' %}{% endblock %}
+{% enddoc %}
+
+{%- if block.settings.label != blank and block.settings.link != blank -%}
+  <a class="button-block" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+    {{ block.settings.label }}
+  </a>
+{%- elsif request.design_mode -%}
+  <div class="block-placeholder" {{ block.shopify_attributes }}>
+    {{ 'blocks.empty.button' | t }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:button.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:button.settings.label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:button.settings.link"
+    }
+  ]
+}
+{% endschema %}

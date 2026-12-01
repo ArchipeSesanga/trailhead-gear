@@ -1,0 +1,32 @@
+{% doc %}
+  Renders a merchant-picked image. With no image, shoppers see nothing and
+  the theme editor shows a placeholder image.
+
+  @param {string} [content] - Must be empty. This block is self-contained.
+
+  @example
+  {% block 'image' %}{% endblock %}
+{% enddoc %}
+
+{%- if block.settings.image != blank -%}
+  <div class="image-block" {{ block.shopify_attributes }}>
+    {% render 'image', image: block.settings.image, width: 1200 %}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="image-block image-block--placeholder" {{ block.shopify_attributes }}>
+    {{ 'image' | placeholder_svg_tag }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:image.name",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:image.settings.image"
+    }
+  ]
+}
+{% endschema %}

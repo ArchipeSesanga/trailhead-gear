@@ -68,6 +68,11 @@
       "small": "Small"
     }
   },
+  "text": { "name": "Text", "settings": { "text": "Text" } },
+  "stat": { "name": "Stat", "settings": { "value": "Value", "label": "Label" } },
+  "image": { "name": "Image", "settings": { "image": "Image" } },
+  "button": { "name": "Button", "settings": { "label": "Label", "link": "Link" } },
+  "gear_pick": { "name": "Gear pick", "settings": { "product": "Product" } },
   "collection_card": {
     "name": "Collection card"
   },

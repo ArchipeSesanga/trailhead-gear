@@ -37,6 +37,21 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "blocks": {
+    "empty": {
+      "text": "Add text in the block settings.",
+      "stat": "Add a value and a label in the block settings.",
+      "button": "Add a label and a link in the block settings.",
+      "gear_pick": "Pick a product in the block settings."
+    }
+  },
+  "product_card": {
+    "badges": {
+      "sold_out": "Sold out",
+      "sale": "Sale",
+      "new": "New"
+    }
+  },
   "collection_card": {
     "shop": "Shop {{ title }}"
   },

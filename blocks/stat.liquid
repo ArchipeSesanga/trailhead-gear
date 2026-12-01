@@ -1,0 +1,46 @@
+{% doc %}
+  Renders one statistic: a large value over a short label, for example
+  "4,000+" over "Trail kilometres tested". Colours come from the surrounding
+  colour scheme's variables, so it works inside a group. With no value and
+  no label, shoppers see nothing and the theme editor shows a placeholder.
+
+  @param {string} [content] - Must be empty. This block is self-contained.
+
+  @example
+  {% block 'group', direction: 'row' %}
+    {% block 'stat' %}{% endblock %}
+  {% endblock %}
+{% enddoc %}
+
+{%- if block.settings.value != blank or block.settings.label != blank -%}
+  <div class="stat" {{ block.shopify_attributes }}>
+    {%- if block.settings.value != blank -%}
+      <p class="stat__value">{{ block.settings.value }}</p>
+    {%- endif -%}
+    {%- if block.settings.label != blank -%}
+      <p class="stat__label">{{ block.settings.label }}</p>
+    {%- endif -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <div class="block-placeholder" {{ block.shopify_attributes }}>
+    {{ 'blocks.empty.stat' | t }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:stat.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:stat.settings.value"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:stat.settings.label"
+    }
+  ]
+}
+{% endschema %}
