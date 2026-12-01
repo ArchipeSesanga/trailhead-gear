@@ -1,5 +1,5 @@
 {% block 'container' %}
-  <h1>{{ collection.title }}</h1>
+  <h1 class="collection-title">{{ collection.title }}</h1>
 
   <div class="collection-products">
     {% paginate collection.products by 20 %}
