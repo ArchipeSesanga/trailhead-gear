@@ -192,7 +192,7 @@ footer {
 }
 footer a {
   text-decoration: none;
-  color: var(--color-foreground);
+  color: inherit;
 }
 footer .footer__links,
 footer .footer__payment {
@@ -397,10 +397,89 @@ footer .footer__payment {
   opacity: 0.7;
 }
 
+/** Product page */
+.product {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2rem 3rem;
+}
+@media (min-width: 750px) {
+  .product {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+.product-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.product-image {
+  border-radius: 8px;
+}
+.product-image:first-child {
+  grid-column: 1 / -1;
+}
+.product-image img {
+  display: block;
+  width: 100%;
+}
+.product-placeholder {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background-color: color-mix(in srgb, currentcolor 8%, transparent);
+  fill: color-mix(in srgb, currentcolor 45%, transparent);
+}
+/* Short product pages: stretch the last panel so the footer sits at the bottom */
+main:has(.product) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+main:has(.product) > .block-container:last-child {
+  flex: 1;
+  align-content: start;
+}
+.product-details {
+  display: grid;
+  gap: 2rem;
+}
+.product-info {
+  display: grid;
+  gap: 1rem;
+}
+.product-info__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+.product-info__price {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-button);
+}
+.product-info__price s {
+  margin-inline-end: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+.product-info__description {
+  line-height: 1.6;
+}
+
 /** Product specs */
 .product-specs {
   display: flex;
-  gap: 0.5rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-block: 0.875rem;
+  border-block: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
 }
 .product-specs dt {
   font-weight: 600;
@@ -408,3 +487,90 @@ footer .footer__payment {
 .product-specs dd {
   margin: 0;
 }
+
+/** Product form */
+.product-form form {
+  display: grid;
+  gap: 1rem;
+}
+.product-form__field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.product-form__field select,
+.product-form__field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, currentcolor 40%, transparent);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+.product-form__field--quantity {
+  width: 7rem;
+}
+.product-form__submit {
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--color-button);
+  color: var(--color-button-label);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.product-form__submit:hover {
+  opacity: 0.9;
+}
+.product-form :focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+.product-form .shopify-payment-button__button--unbranded {
+  min-height: 3rem;
+  border: 1px solid var(--color-button);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+}
+.product-form .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  background-color: color-mix(in srgb, var(--color-button) 15%, transparent);
+}
+
+/** Store links */
+.store-links {
+  display: grid;
+  gap: 2rem;
+  padding-block: 2rem 3rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+}
+@media (min-width: 750px) {
+  .store-links {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+  .store-links > h2 {
+    grid-column: 1 / -1;
+  }
+  .store-links__group--products ul {
+    columns: 2;
+  }
+}
+.store-links ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 2;
+}
+.store-links a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.store-links a:hover {
+  color: var(--color-button);
+}
+

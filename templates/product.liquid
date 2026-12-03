@@ -1,45 +1,66 @@
 {% block 'container' %}
-  <div class="product-images">
-    {% for image in product.images %}
-      {% render 'image', class: 'product-image', image: image %}
-    {% endfor %}
-  </div>
+  <div class="product">
+    <div class="product-images">
+      {% for image in product.images %}
+        {% render 'image', class: 'product-image', image: image, width: 1200 %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}
+      {% endfor %}
+    </div>
 
-  <div class="product-info">
-    <h1>{{ product.title }}</h1>
-    <p>{{ product.price | money }}</p>
-    <p>{{ product.description }}</p>
+    <div class="product-details">
+      <div class="product-info">
+        <h1 class="product-info__title">{{ product.title | escape }}</h1>
+        <p class="product-info__price">
+          {%- if product.compare_at_price > product.price -%}
+            <s>{{ product.compare_at_price | money }}</s>
+          {%- endif -%}
+          {{ product.price | money }}
+        </p>
+        <div class="product-info__description rte">{{ product.description }}</div>
 
-    {% if product.metafields.custom.weight != blank %}
-      <dl class="product-specs">
-        <dt>{{ 'product.specs.weight' | t }}</dt>
-        <dd>{% render 'product-weight', weight: product.metafields.custom.weight %}</dd>
-      </dl>
-    {% endif %}
-  </div>
+        {% if product.metafields.custom.weight != blank %}
+          <dl class="product-specs">
+            <dt>{{ 'product.specs.weight' | t }}</dt>
+            <dd>{% render 'product-weight', weight: product.metafields.custom.weight %}</dd>
+          </dl>
+        {% endif %}
+      </div>
 
-  <div class="product-form">
-    {% form 'product', product %}
-      {% assign current_variant = product.selected_or_first_available_variant %}
+      <div class="product-form">
+        {% form 'product', product %}
+          {% assign current_variant = product.selected_or_first_available_variant %}
 
-      <select name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected="selected"
-            {% endif %}
-          >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
+          {% if product.has_only_default_variant %}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {% else %}
+            <label class="product-form__field">
+              <span>{{ 'product.variant' | t }}</span>
+              <select name="id">
+                {% for variant in product.variants %}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current_variant %}
+                      selected="selected"
+                    {% endif %}
+                  >
+                    {{ variant.title }} - {{ variant.price | money }}
+                  </option>
+                {% endfor %}
+              </select>
+            </label>
+          {% endif %}
 
-      <input type="text" name="quantity" min="1" value="1">
+          <label class="product-form__field product-form__field--quantity">
+            <span>{{ 'product.quantity' | t }}</span>
+            <input type="number" name="quantity" min="1" value="1">
+          </label>
 
-      <input type="submit" value="Add to cart">
-      {{ form | payment_button }}
-    {% endform %}
+          <button type="submit" class="product-form__submit">{{ 'product.add_to_cart' | t }}</button>
+          {{ form | payment_button }}
+        {% endform %}
+      </div>
+    </div>
   </div>
 {% endblock %}
 
@@ -58,3 +79,41 @@
     {% endblock %}
   {% endblock %}
 {% endif %}
+
+{% block 'container' %}
+  <nav class="store-links" aria-labelledby="store-links-heading">
+    <h2 id="store-links-heading">{{ 'store_links.heading' | t }}</h2>
+
+    <div class="store-links__group">
+      <h3>{{ 'store_links.pages' | t }}</h3>
+      <ul role="list">
+        <li><a href="{{ routes.root_url }}">{{ 'store_links.home' | t }}</a></li>
+        <li><a href="{{ routes.all_products_collection_url }}">{{ 'store_links.all_products' | t }}</a></li>
+        <li><a href="{{ routes.collections_url }}">{{ 'collections.title' | t }}</a></li>
+        <li><a href="{{ routes.search_url }}">{{ 'search.title' | t }}</a></li>
+        <li><a href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a></li>
+        <li><a href="{{ routes.account_url }}">{{ 'store_links.account' | t }}</a></li>
+      </ul>
+    </div>
+
+    <div class="store-links__group">
+      <h3>{{ 'collections.title' | t }}</h3>
+      <ul role="list">
+        {% for item in collections %}
+          <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="store-links__group store-links__group--products">
+      <h3>{{ 'store_links.products' | t }}</h3>
+      <ul role="list">
+        {% paginate collections.all.products by 250 %}
+          {% for item in collections.all.products %}
+            <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {% endfor %}
+        {% endpaginate %}
+      </ul>
+    </div>
+  </nav>
+{% endblock %}

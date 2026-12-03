@@ -47,9 +47,20 @@
   },
   "product": {
     "at_a_glance": "At a glance",
+    "variant": "Option",
+    "quantity": "Quantity",
+    "add_to_cart": "Add to cart",
     "specs": {
       "weight": "Weight"
     }
+  },
+  "store_links": {
+    "heading": "Explore the store",
+    "pages": "Pages",
+    "products": "Products",
+    "home": "Home",
+    "all_products": "All products",
+    "account": "Account"
   },
   "product_card": {
     "badges": {
