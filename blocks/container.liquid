@@ -1,10 +1,10 @@
 {% doc %}
   Wraps composed page content in a semantic HTML element. Every template
   composes its page through a container block: the block owns the outer
-  layout element and renders the composed body via {{ content }}.
+  layout element and renders the composed body via {{ content }}. The
+  color_scheme setting adds the matching .color-<id> class.
 
   @param {string} [tag] - HTML element for the wrapper. Default: 'section'.
-  @param {string} [color_scheme] - Colour scheme id, e.g. 'night-camp'. Adds the matching .color-<id> class.
 
   @example Default section wrapper
   {% block 'container' %}
