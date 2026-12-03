@@ -1,5 +1,6 @@
 {% doc %}
-  Renders a product card: image, badges, title and price.
+  Renders a product card: image, badges, title, price and, when the
+  product has one, its weight.
   Badges: "Sold out" when unavailable, "Sale" when a compare-at price is
   higher than the price, and "New" for products published in the last 30 days.
 
@@ -59,5 +60,10 @@
       {%- endif -%}
       {{ product.price | money }}
     </p>
+    {%- if product.metafields.custom.weight != blank -%}
+      <p class="product-card__weight">
+        {%- render 'product-weight', weight: product.metafields.custom.weight -%}
+      </p>
+    {%- endif -%}
   </div>
 </article>

@@ -45,6 +45,12 @@
       "gear_pick": "Pick a product in the block settings."
     }
   },
+  "product": {
+    "at_a_glance": "At a glance",
+    "specs": {
+      "weight": "Weight"
+    }
+  },
   "product_card": {
     "badges": {
       "sold_out": "Sold out",

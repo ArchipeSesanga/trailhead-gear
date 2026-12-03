@@ -1,0 +1,14 @@
+{% doc %}
+  Prints a product's weight with its unit, for example "1.6 kg" or "420 g".
+  Prints nothing when the weight is blank. This is the theme's one rule for
+  how a weight looks.
+
+  @param {object} [weight] - The product's weight metafield: product.metafields.custom.weight
+
+  @example
+  {% render 'product-weight', weight: product.metafields.custom.weight %}
+{% enddoc %}
+
+{%- if weight != blank -%}
+  {{- weight | metafield_text -}}
+{%- endif -%}
