@@ -1,0 +1,34 @@
+# Admin API 2026-10, run in the Shopify GraphiQL App.
+
+# FindProduct: finds a product's id by a search query.
+# Variables: variables/find-trek-pack.json
+# Cost (extensions.cost): requested TODO, actual TODO
+# Error seen: TODO
+query FindProduct($query: String!) {
+  products(first: 1, query: $query) {
+    nodes {
+      id
+      title
+    }
+  }
+}
+
+# SetWeight: writes the custom.weight metafield on a product.
+# Variables: variables/set-trek-pack-weight.json (replace PLACEHOLDER only in
+# GraphiQL; never commit a real id).
+# Cost (extensions.cost): requested TODO, actual TODO
+# Error seen: TODO
+mutation SetWeight($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields {
+      key
+      namespace
+      value
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

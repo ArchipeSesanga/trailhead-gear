@@ -1,0 +1,10 @@
+{
+  "metafields": [
+    {
+      "ownerId": "gid://shopify/Product/PLACEHOLDER",
+      "namespace": "custom",
+      "key": "weight",
+      "value": "{\"value\": 1.5, \"unit\": \"KILOGRAMS\"}"
+    }
+  ]
+}
